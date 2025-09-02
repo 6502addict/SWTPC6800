@@ -1,0 +1,73 @@
+IP Upgrade report for swtpc6800
+Wed Jan  3 11:13:13 2024
+Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. IP Upgrade Summary
+  3. Successfully Upgraded IP Components
+  4. IP Upgrade Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2023  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++-------------------------------------------------------------------------------+
+; IP Upgrade Summary                                                            ;
++------------------------------+------------------------------------------------+
+; IP Components Upgrade Status ; Passed - Wed Jan  3 11:13:13 2024              ;
+; Quartus Prime Version        ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
+; Revision Name                ; swtpc6800                                      ;
+; Top-level Entity Name        ; swtpc6800                                      ;
+; Family                       ; MAX 10                                         ;
++------------------------------+------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Successfully Upgraded IP Components                                                                                                                                                  ;
++-------------+----------------+---------+-------------------------------------------+-------------------------------------------+-------------------------------------------+---------+
+; Entity Name ; Component Name ; Version ; Original Source File                      ; Generation File Path                      ; New Source File                           ; Message ;
++-------------+----------------+---------+-------------------------------------------+-------------------------------------------+-------------------------------------------+---------+
+; clock18432  ; ALTPLL         ; 22.1    ; machine/devices/clock18432/clock18432.qip ; machine/devices/clock18432/clock18432.vhd ; machine/devices/clock18432/clock18432.qip ;         ;
+; mc14411pll  ; ALTPLL         ; 22.1    ; machine/devices/14411/mc14411pll.qip      ; machine/devices/14411/mc14411pll.vhd      ; machine/devices/14411/mc14411pll.qip      ;         ;
++-------------+----------------+---------+-------------------------------------------+-------------------------------------------+-------------------------------------------+---------+
+
+
++---------------------+
+; IP Upgrade Messages ;
++---------------------+
+Info (11902): Backing up file "machine/devices/clock18432/clock18432.vhd" to "machine/devices/clock18432/clock18432.BAK.vhd"
+Info (11837): Started upgrading IP component ALTPLL with file "machine/devices/clock18432/clock18432.vhd"
+Info (11902): Backing up file "machine/devices/14411/mc14411pll.vhd" to "machine/devices/14411/mc14411pll.BAK.vhd"
+Info (11837): Started upgrading IP component ALTPLL with file "machine/devices/14411/mc14411pll.vhd"
+Info (11131): Completed upgrading IP component ALTPLL with file "machine/devices/clock18432/clock18432.vhd"
+Info (11131): Completed upgrading IP component ALTPLL with file "machine/devices/14411/mc14411pll.vhd"
+Info (23030): Evaluation of Tcl script c:/intelfpga_lite/23.1std/quartus/common/tcl/internal/ip_regen/ip_regen.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4873 megabytes
+    Info: Processing ended: Wed Jan  3 11:13:13 2024
+    Info: Elapsed time: 00:00:15
+    Info: Total CPU time (on all processors): 00:00:05
+
+

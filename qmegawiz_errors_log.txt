@@ -1,0 +1,49 @@
+
+
+C:/Users/didie/Developments/altera/MAX10/swtpc6800/machine/swtbug/swtbug.vhd
+
+Feb 05 10AM:57:50>: The following design file, which has identical name but a different extension 
+from the specified variation file, already exists in the working directory:
+
+swtbug.v
+
+This may create a conflict of design files and/or lead to undesirable side
+effects.
+
+Is it OK to continue file generation?
+
+C:/Users/didie/Developments/altera/MAX10/swtpc6800/machine/swtbug/swtbug.vhd
+
+Feb 05 11AM:05:42>: The following design file, which has identical name but a different extension 
+from the specified variation file, already exists in the working directory:
+
+swtbug.v
+
+This may create a conflict of design files and/or lead to undesirable side
+effects.
+
+Is it OK to continue file generation?
+
+C:/Users/didie/Developments/altera/MAX10/swtpc6800/machine/swtbug/swtbug.vhd
+
+Feb 05 11AM:07:03>: The following design file, which has identical name but a different extension 
+from the specified variation file, already exists in the working directory:
+
+swtbug.v
+
+This may create a conflict of design files and/or lead to undesirable side
+effects.
+
+Is it OK to continue file generation?
+
+C:/Users/didie/Developments/altera/MAX10/swtpc6800/machine/swtbug/swtbug.vhd
+
+Feb 05 11AM:07:47>: The following design file, which has identical name but a different extension 
+from the specified variation file, already exists in the working directory:
+
+swtbug.v
+
+This may create a conflict of design files and/or lead to undesirable side
+effects.
+
+Is it OK to continue file generation?
