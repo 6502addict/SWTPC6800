@@ -1,0 +1,27 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+
+entity floppy_ram IS
+    port (
+        clock   : in  std_logic;
+        data    : in  std_logic_vector(7 downto 0);
+        address : in  integer range 0 to 89599;
+        we      : in  std_logic;
+        q       : out std_logic_vector(7 downto 0)
+    );
+end floppy_ram;
+
+architecture rtl of floppy_ram is
+    type MEM is array(0 TO 89599) OF std_logic_vector(7 downto 0);
+    signal ram_block: MEM;
+BEGIN
+    process (clock)
+    begin
+        if (rising_edge(clock)) THEN
+            if (we = '1') then
+                ram_block(address) <= data;
+            else
+					q <= ram_block(read_address); 
+        end if;
+    end process;
+end rtl;

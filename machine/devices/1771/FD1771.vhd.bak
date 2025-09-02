@@ -1,0 +1,143 @@
+library ieee;
+   use ieee.std_logic_1164.all;
+   use ieee.numeric_std.all;
+
+entity FD1771 is
+  port (
+  reset_n  :  in  std_logic;
+  clk      :  in  std_logic;
+  rden     :  in  std_logic;
+  wren     :  in  std_logic;
+  address  :  in  std_logic_vector(1 downto 0);
+  data_in  :  in  std_logic_vector(7 downto 0);
+  data_out :  out std_logic_vector(7 downto 0);
+  drq      :  out std_logic;
+  irq      :  out std_logic;
+  );
+ end FD1771
+
+ 
+ architecture rtl of FD1771 is
+ 
+  signal Command : Std_Logic_Vector(7 downto 0); 
+  signal Status  : std_logic_vector(7 downto 0);
+  signal Track   : Std_Logic_Vector(7 downto 0); 
+  signal Sector  : Std_Logic_Vector(7 downto 0); 
+  signal Data    : Std_Logic_Vector(7 downto 0); 
+  
+ 
+
+
+
+fd1771_Status : process(clk, Reset, CtrlReg, TxIEnb,
+                          DRdy, TBufE, DCD_n, CTS_n, DCDInt,
+                          FErr, OErr,  PErr )
+variable Int : Std_Logic;
+  begin
+    if reset_n = '0' then
+	    Int     := '0';
+       StatReg <= "00000000";
+		 irq     <= '0';
+    elsif clk'event and clk='0' then
+		 Int        := (CtrlReg(7) and DRdy)   or
+		               (CtrlReg(7) and DCDInt) or
+		               (TxIEnb     and TBufE);
+       StatReg(0) <= DRdy;  -- Receive Data Ready
+       StatReg(1) <= TBufE and (not CTS_n); -- Transmit Buffer Empty
+	    StatReg(2) <= DCDInt; -- Data Carrier Detect
+		 StatReg(3) <= CTS_n; -- Clear To Send
+       StatReg(4) <= FErr;  -- Framing error
+       StatReg(5) <= OErr;  -- Overrun error
+       StatReg(6) <= PErr;  -- Parity error
+		 StatReg(7) <= Int;
+		 irq        <= Int;
+    end if;
+  end process;
+
+
+
+
+-----------------------------------------------------------------------------
+-- Write to control register
+-----------------------------------------------------------------------------
+
+miniUart_Control:  process(clk, Reset, cs, rw, Addr, DataIn, CtrlReg, TxData )
+begin
+  if (reset = '1') then
+		 TxData  <= "00000000";
+		 Load    <= '0';
+		 Read    <= '0';
+	    CtrlReg <= "00000000";
+		 LoadCS  <= '0';
+		 ReadCS	<= '0';
+	elsif clk'event and clk='0' then
+	    if cs = '1' then
+	      if Addr = '1' then	-- Data Register
+		     if rw = '0' then   -- write data register
+             TxData <= DataIn;
+	          Load   <= '1';
+		       Read   <= '0';
+  	        else               -- read Data Register
+             TxData <= TxData;
+	          Load   <= '0';
+             Read   <= '1';
+			  end if; -- rw
+		     CtrlReg <= CtrlReg;
+			  LoadCS  <= '0';
+			  ReadCS	 <= '0';
+	      else					  -- Control / Status register
+           TxData <= TxData;
+	        Load   <= '0';
+		     Read   <= '0';
+		     if rw = '0' then   -- write control register
+			    CtrlReg <= DataIn;
+				 LoadCS  <= '1';
+				 ReadCS	<= '0';
+  	        else               -- read status Register
+		       CtrlReg <= CtrlReg;
+				 LoadCS  <= '0';
+				 ReadCS	<= '1';
+			  end if; -- rw
+		   end if; -- Addr
+	    else                   -- not selected
+         TxData  <= TxData;
+	      Load    <= '0';
+		   Read    <= '0';
+			CtrlReg <= CtrlReg;
+			LoadCS  <= '0';
+			ReadCS  <= '0';
+
+	    end if;  -- cs
+   end if; -- clk / reset
+end process;
+
+
+
+fd1771_data_read: process(address, StatReg, RxData)
+begin
+	  if Addr = '1' then
+		 DataOut <= RxData;    -- read data register
+	  else
+		 DataOut <= StatReg;   -- read status register
+	  end if; -- Addr
+end process;
+
+
+
+
+
+---------------------------------------------------------------
+--
+-- reset may be hardware or software
+--
+---------------------------------------------------------------
+
+miniUart_reset: process(rst, CtrlReg, Reset, DCD_n )
+begin
+	  Reset <= (CtrlReg(1) and CtrlReg(0)) or rst;
+	  TxRst <= Reset;
+	  RxRst <= Reset or DCD_n;
+end process;
+
+end; --===================== End of architecture =======================--
+

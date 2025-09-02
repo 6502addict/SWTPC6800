@@ -1,0 +1,47 @@
+library ieee;
+	use ieee.std_logic_1164.all;
+	use ieee.numeric_std.all;
+
+entity ram4k IS
+	port	(
+		reset_n    : in  std_logic := '1';
+		clk_cpu    : in  std_logic;
+		address    : in  std_logic_vector(15 downto 0);
+		data_in    : in  std_logic_vector(7 downto 0);
+		data_out   : out std_logic_vector(7 downto 0);
+		cs         : int std_logic;
+		rw         : in  std_logic;
+	);
+end MP_M;
+
+architecture rtl of MP_S is
+	ra: ram_0000       port map (address => address(14 downto 0),
+										 clock   => clk_cpu,
+										 data    => data_out_cpu,
+										 rden    => ram_rden,
+										 wren    => ram_wren,
+										 q       => data_out_ram);
+
+signal acia_CS         : std_logic;
+
+
+begin
+	ca: miniUART        port map (clk      => mps_clk_cpu, 
+											rst      => not mps_reset_n,
+											cs       => acia_cs,
+											addr     => mps_address(0),
+											rw       => mps_rw,
+											dataIn   => mps_data_in,
+											dataOut  => mps_data_out,
+											irq      => open,
+											RxC      => mps_acia_rxclk,
+											TxC   	=> mps_acia_txclk,
+											RxD   	=> mps_acia_rx,
+											TxD      => mps_acia_tx,
+											DCD_n 	=> '0',
+											CTS_n 	=> '0',
+											RTS_n 	=> open);
+											
+	acia_cs     <= '1' when mps_vma = '1' and mps_address(15 downto 2)  = "10000000000001" else '0';  -- 8004.8007  port 1										
+	
+end rtl;
