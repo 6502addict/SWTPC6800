@@ -163,9 +163,26 @@ component DC_1 IS
 		);
 end component;
 
+constant BAUD_9600  : integer :=  1;
+constant BAUD_7200  : integer :=  2;
+constant BAUD_4800  : integer :=  3;
+constant BAUD_3600  : integer :=  4;
+constant BAUD_2400  : integer :=  5;
+constant BAUD_1800  : integer :=  6;
+constant BAUD_1200  : integer :=  7;
+constant BAUD_600   : integer :=  8;
+constant BAUD_300   : integer :=  9;
+constant BAUD_200   : integer :=  10;
+constant BAUD_150   : integer :=  11;
+constant BAUD_134_5 : integer :=  12;
+constant BAUD_109_9 : integer :=  13;
+constant BAUD_75    : integer :=  14;
+constant BAUD_HALF  : integer :=  15;
+constant BAUD_FULL  : integer :=  16;
+
 constant IO_BASE    : std_logic_vector (15 downto 0) :=  x"8000"; -- base of i/o addresses
 constant MP_S0_SLOT : std_logic_vector (2 downto 0)  :=  "001";   -- mp-s slot 1
-constant MP_S1_SLOT : std_logic_vector (2 downto 0)  :=  "010";   -- mp-s slot 2
+constant MP_S1_SLOT : std_logic_vector (2 downto 0)  :=  "000";   -- mp-s slot 0
 constant DC1_5_SLOT : std_logic_vector (2 downto 0)  :=  "101";   -- dc-1 slot 5
 constant DC1_6_SLOT : std_logic_vector (2 downto 0)  :=  "110";   -- dc-1 slot 6
 
@@ -196,7 +213,7 @@ signal mp8m2_data   : std_logic_vector(7 downto 0);   -- data coming out of the 
 signal mp8m3_data   : std_logic_vector(7 downto 0);   -- data coming out of the third  MP-8M Memory board
 signal mpma_data    : std_logic_vector(7 downto 0);   -- data coming out of the first  MP-M  Memory board
 signal mpmb_data    : std_logic_vector(7 downto 0);   -- data coming out of the second MP-M  Memory board
-signal dc1_data     : std_logic_vector(7 downto 0);   -- data coming out of the        DC-1  Floppy board (not working)
+--signal dc1_data     : std_logic_vector(7 downto 0);   -- data coming out of the        DC-1  Floppy board (not working)
 
 -- chip selects
 signal mp8m0_cs_n   : std_logic; -- first  MP-8M  memory board  $0000-$1FFF
@@ -207,8 +224,8 @@ signal mpma_cs_n    : std_logic; -- first  MP-M   memory board  $A000-$AFFF uppe
 signal mpmb_cs_n    : std_logic; -- second MP-M   memory board  $B000-$BFFF upper memory patch applied
 signal mps0_cs_n    : std_logic; -- MP-S slot 1
 signal mps1_cs_n    : std_logic; -- MP-S slot 2
-signal dc1_5_cs_n   : std_logic; -- dc1 slot 5
-signal dc1_6_cs_n   : std_logic; -- dc1 slot 6
+--signal dc1_5_cs_n   : std_logic; -- dc1 slot 5
+--signal dc1_6_cs_n   : std_logic; -- dc1 slot 6
 
 
 begin								   
@@ -296,7 +313,7 @@ begin
 									   	mpm_rw         => rw);
 
 -- instantiaton of a MP-S serial board in slot 1
-	SS30_1: MP_S	 port map	  (mps_slot        => "001",
+	SS30_1: MP_S	 port map	  (mps_slot        => MP_S0_SLOT,
 	                              mps_reset_n     => reset_n,
 											mps_clk_cpu     => cpu_clock,
 										   mps_address     => address_bus,
@@ -305,13 +322,13 @@ begin
 											mps_irq_n       => open,
 											mps_vma         => vma,
 											mps_rw          => rw,
-											mps_acia_rxclk  => baudrate(1),
-											mps_acia_txclk  => baudrate(1),
+											mps_acia_rxclk  => baudrate(BAUD_9600),
+											mps_acia_txclk  => baudrate(BAUD_9600),
 											mps_acia_rx     => acia0_rx,
 											mps_acia_tx     => acia0_tx);
 
 -- instantiaton of a MP-S serial board in slot 2
-	SS30_2: MP_S	 port map	  (mps_slot        => "010",
+	SS30_2: MP_S	 port map	  (mps_slot        => MP_S1_SLOT,
 	                              mps_reset_n     => reset_n,
 											mps_clk_cpu     => cpu_clock,
 										   mps_address     => address_bus,
@@ -320,26 +337,26 @@ begin
 											mps_irq_n       => open,
 											mps_vma         => vma,
 											mps_rw          => rw,
-											mps_acia_rxclk  => baudrate(1),
-											mps_acia_txclk  => baudrate(1),
+											mps_acia_rxclk  => baudrate(BAUD_9600),
+											mps_acia_txclk  => baudrate(BAUD_9600),
 											mps_acia_rx     => acia1_rx,
 											mps_acia_tx     => acia1_tx);
 
 											
 -- on SS30_5  wire to connect the board select to UD3
 -- work in progress not working 
-	SS30_6: DC_1	 port map	  (dc1_slot		    => "110",
-											dc1_ud3         => "101",
-											dc1_reset_n     => reset_n,
-											dc1_clk         => cpu_clock,
-											dc1_address     => address_bus,
-											dc1_data_in     => data_bus,
-											dc1_data_out    => dc1_data,
-											dc1_vma         => vma,
-											dc1_rw          => rw,
-											dc1_display     => display,
-											dc1_leds        => LEDR,
-											dc1_sw          => SW);
+--	SS30_6: DC_1	 port map	  (dc1_slot		    => "110",
+--											dc1_ud3         => "101",
+--											dc1_reset_n     => reset_n,
+--											dc1_clk         => cpu_clock,
+--											dc1_address     => address_bus,
+--											dc1_data_in     => data_bus,
+--											dc1_data_out    => dc1_data,
+--											dc1_vma         => vma,
+--											dc1_rw          => rw,
+--											dc1_display     => display,
+--											dc1_leds        => LEDR,
+--											dc1_sw          => SW);
 
 	reset_n <= KEY(1);
 	
@@ -355,8 +372,8 @@ begin
 	-- SS30 BUS CHIP SELECTS
    mps0_cs_n  <= '0' when vma='1' and address_bus(15 downto 2)  = IO_BASE(15 downto 5) & MP_S0_SLOT else '1';   -- acia slot 1
    mps1_cs_n  <= '0' when vma='1' and address_bus(15 downto 2)  = IO_BASE(15 downto 5) & MP_S1_SLOT else '1';   -- acia slot 2
-	dc1_5_cs_n <= '0' when vma='1' and address_bus(15 downto 2)  = IO_BASE(15 downto 5) & DC1_5_SLOT else '1';   -- dc1 slot 5
-	dc1_6_cs_n <= '0' when vma='1' and address_bus(15 downto 2)  = IO_BASE(15 downto 5) & DC1_6_SLOT else '1';   -- dc1 slot 6
+--	dc1_5_cs_n <= '0' when vma='1' and address_bus(15 downto 2)  = IO_BASE(15 downto 5) & DC1_5_SLOT else '1';   -- dc1 slot 5
+--	dc1_6_cs_n <= '0' when vma='1' and address_bus(15 downto 2)  = IO_BASE(15 downto 5) & DC1_6_SLOT else '1';   -- dc1 slot 6
 	
 -- multiplexor to return the data from the different board toward the cpu board
 	data_bus <= mpa_data    when rw = '0'                      else
@@ -368,8 +385,8 @@ begin
 	            mpmb_data   when rw = '1' and mpmb_cs_n  = '0' else   -- ram B000-BFFF
 				   mps0_data   when rw = '1' and mps0_cs_n  = '0' else   -- acia slot 1
 				   mps1_data   when rw = '1' and mps1_cs_n  = '0' else   -- acia slot 1
-					dc1_data    when rw = '1' and dc1_5_cs_n = '0' else   -- dc1 slot 5
-					dc1_data    when rw = '1' and dc1_6_cs_n = '0' else   -- dc1 slot 6
+--					dc1_data    when rw = '1' and dc1_5_cs_n = '0' else   -- dc1 slot 5
+--					dc1_data    when rw = '1' and dc1_6_cs_n = '0' else   -- dc1 slot 6
 			      address_bus(15 downto 8);  -- not this represent the void when nothing is present on the bus
 						
 	acia0_rx <= ARDUINO_IO(0);
@@ -377,5 +394,7 @@ begin
 	acia1_rx <= ARDUINO_IO(2);
 	ARDUINO_IO(3) <= acia1_tx;
 	
+	display(23 downto 8) <= address_bus;
+	display(7 downto 0)  <= data_bus;
 --	LEDR(0) <= reset_n;
 end top;
