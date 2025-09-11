@@ -77,6 +77,23 @@ component mc14411 IS
 	);
 end component;
 
+constant BAUD_9600  : integer :=  1;
+constant BAUD_7200  : integer :=  2;
+constant BAUD_4800  : integer :=  3;
+constant BAUD_3600  : integer :=  4;
+constant BAUD_2400  : integer :=  5;
+constant BAUD_1800  : integer :=  6;
+constant BAUD_1200  : integer :=  7;
+constant BAUD_600   : integer :=  8;
+constant BAUD_300   : integer :=  9;
+constant BAUD_200   : integer :=  10;
+constant BAUD_150   : integer :=  11;
+constant BAUD_134_5 : integer :=  12;
+constant BAUD_109_9 : integer :=  13;
+constant BAUD_75    : integer :=  14;
+constant BAUD_HALF  : integer :=  15;
+constant BAUD_FULL  : integer :=  16;
+
 signal reset_n         : std_logic;    
 
 signal clk_cpu         : std_logic;
@@ -124,8 +141,8 @@ begin
 											data_out => data_out_cpu,
 											hold     => '0',
 											halt     => '0', --not mpa_halt_n,
-											irq      => '0',    --mpa_irq_n,
-											nmi      => '0',   --mpa_nmi_n,
+											irq      => not mpa_irq_n,
+											nmi      => not mpa_nmi_n,
 											test_alu => open,
 											test_cc  => open);
 
@@ -141,7 +158,7 @@ begin
 					   mpa_data_in;	
 
 
-	clk_cpu <= baudrate(15);
+	clk_cpu <= baudrate(BAUD_HALF);
 	
 						
 	mpa_address  <= address;

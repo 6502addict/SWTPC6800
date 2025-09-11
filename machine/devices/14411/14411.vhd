@@ -31,6 +31,22 @@ component clock_divider IS
 	);
 end component;
 
+constant BAUD_9600  : integer :=  1;
+constant BAUD_7200  : integer :=  2;
+constant BAUD_4800  : integer :=  3;
+constant BAUD_3600  : integer :=  4;
+constant BAUD_2400  : integer :=  5;
+constant BAUD_1800  : integer :=  6;
+constant BAUD_1200  : integer :=  7;
+constant BAUD_600   : integer :=  8;
+constant BAUD_300   : integer :=  9;
+constant BAUD_200   : integer :=  10;
+constant BAUD_150   : integer :=  11;
+constant BAUD_134_5 : integer :=  12;
+constant BAUD_109_9 : integer :=  13;
+constant BAUD_75    : integer :=  14;
+constant BAUD_HALF  : integer :=  15;
+constant BAUD_FULL  : integer :=  16;
 
 --signal clock_serial      : std_logic;
 signal clock_half_serial : std_logic;
@@ -80,11 +96,6 @@ signal clock_7200_1      : std_logic;
 
 begin
 
-
---	pll1: mc14411pll      port map (areset => not reset_n,
---							    		     inclk0	=> clk_in,
---									        c0	   => clock_serial);
---									        c1	   => clock_x64)
 											  
 	c0:     clock_divider generic map (divider => 3)
 								    port map (reset   => '1',
@@ -147,22 +158,22 @@ begin
 				     clock_x8  when rs = "01" else
 				     clock_x1;
 					  
-	f(1)  <= clock_9600;
-	f(2)  <= clock_7200;
-	f(3)  <= clock_4800;
-	f(4)  <= clock_3600;
-	f(5)  <= clock_2400;
-	f(6)  <= clock_1800;
-	f(7)  <= clock_1200;
-	f(8)  <= clock_600;
-	f(9)  <= clock_300;
-	f(10) <= clock_200;
-	f(11) <= clock_150;
-	f(12) <= clock_134_5; 
-	f(13) <= clock_109_9;
-	f(14) <= clock_75;
-   f(15) <= clock_half_serial;
-	f(16) <= clock_serial;
+	f(BAUD_9600)  <= clock_9600;
+	f(BAUD_7200)  <= clock_7200;
+	f(BAUD_4800)  <= clock_4800;
+	f(BAUD_3600)  <= clock_3600;
+	f(BAUD_2400)  <= clock_2400;
+	f(BAUD_1800)  <= clock_1800;
+	f(BAUD_1200)  <= clock_1200;
+	f(BAUD_600)   <= clock_600;
+	f(BAUD_300)   <= clock_300;
+	f(BAUD_200)   <= clock_200;
+	f(BAUD_150)   <= clock_150;
+	f(BAUD_134_5) <= clock_134_5; 
+	f(BAUD_109_9) <= clock_109_9;
+	f(BAUD_75)    <= clock_75;
+   f(BAUD_HALF)  <= clock_half_serial;
+	f(BAUD_FULL)  <= clock_serial;
 	
 
    d7:    d_ff           port map (clk    => clock_9600,
